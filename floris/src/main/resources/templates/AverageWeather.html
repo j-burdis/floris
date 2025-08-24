@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+  <head>
+      <meta charset="UTF-8">
+      <title>Floris</title>
+  </head>
+  <body>
+    <h1>Weather Data</h1>
+
+    <div th:if="${error}">
+        <p th:text="${error}"></p>
+    </div>
+
+<!--    <div th:unless="${error}">-->
+<!--        <h2 th:text="'City: ' + ${cityName}"></h2>-->
+<!--        <p th:text="'Average temperature over the next 7 days: ' + ${averageTemperature}"></p>-->
+<!--    </div>-->
+    <div th:unless="${error}">
+        <h2 th:text="'City: ' + ${cityName}"></h2>
+        <p th:text="'Airport: ' + ${airportName}"></p>
+<!--        <p th:if="${airportCode}" th:text="'Airport Code: ' + ${airportCode}"></p>-->
+<!--        <p><strong th:text="'Average temperature over the next 7 days: ' + ${averageTemperature}"></strong></p>-->
+        <div>
+            <h3>7-Day Weather Forecast</h3>
+            <p><strong>Forecast Period:</strong> <span th:text="${startDate}"></span> to <span th:text="${endDate}"></span></p>
+            <p><strong>Average Temperature:</strong> <span th:text="${averageTemperature}"></span></p>
+        </div>
+    </div>
+
+  </body>
+</html>
